@@ -954,7 +954,13 @@
         #syncToast {
             bottom: 78px !important;
         }
+        footer {
+            padding-bottom: 76px !important;
+        }
         @media (max-width: 768px) {
+            footer {
+                padding-bottom: 116px !important;
+            }
             .floating-action-dock {
                 left: 12px;
                 right: 12px;
@@ -2069,10 +2075,10 @@
     </div>
 
     <!-- FOOTER -->
-    <footer class="no-print" style="background-color: #064e3b; color: #a7f3d0; font-size: calc(11px * var(--ui-scale)); padding: 16px 0; border-top: 1px solid #047857;">
-        <div style="max-width: 1400px; margin: 0 auto; padding: 0 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+    <footer class="no-print" style="background-color: #064e3b; color: #a7f3d0; font-size: calc(11.5px * var(--ui-scale)); padding: 16px 0 76px 0; border-top: 1px solid #047857; position: relative; z-index: 10;">
+        <div style="max-width: 1400px; margin: 0 auto; padding: 0 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
             <p>© 2026 SIPBD-MUTU SATDIK 8 SNP — Aplikasi Perencanaan Berbasis Data Satuan Pendidikan (Kepala Sekolah & TPS)</p>
-            <p>Pengembang: <strong style="color: #fbbf24;">IFS</strong></p>
+            <p style="background: rgba(255,255,255,0.08); padding: 4px 12px; border-radius: 8px; border: 1px solid rgba(251, 191, 36, 0.35);">Pengembang: <strong style="color: #fbbf24; letter-spacing: 0.4px;">IFS</strong></p>
         </div>
     </footer>
 
