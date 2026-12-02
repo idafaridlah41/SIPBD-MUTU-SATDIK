@@ -9,6 +9,8 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
     <!-- SheetJS for Excel & CSV File Processing -->
     <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <!-- JSZip untuk membangun file .docx OpenXML asli -->
+    <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
         
@@ -58,18 +60,9 @@
         }
         
         html { color-scheme: light; } 
-        body { padding-bottom: env(safe-area-inset-bottom, 0px); }
         td[contenteditable] { cursor: text; transition: background-color 0.15s ease; } 
         td[contenteditable]:hover { background: #ecfdf5; outline: 1px dashed #10b981; border-radius: 4px; } 
         td[contenteditable]:focus { background: #ffffff; outline: 2px solid #0f766e; border-radius: 4px; }
-        
-        /* Header & Navigation */
-        header { background: linear-gradient(135deg, #064e3b, #0f766e); color: white; padding: calc(12px + env(safe-area-inset-top, 0px)) 20px 12px; box-shadow: 0 4px 14px -2px rgba(6, 78, 59, 0.18); position: sticky; top: 0; z-index: 40; }
-        .header-container { max-width: 1400px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
-        .brand { display: flex; align-items: center; gap: 12px; }
-        .brand-icon { background-color: #fbbf24; color: #064e3b; width: 42px; height: 42px; border-radius: 10px; font-weight: 800; font-size: 20px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-        .brand-text h1 { font-size: calc(clamp(15px, 1.1vw + 4px, 18px) * var(--ui-scale)); font-weight: 800; line-height: 1.2; letter-spacing: 0.4px; }
-        .brand-text p { font-size: calc(clamp(10.5px, 0.7vw + 3px, 12px) * var(--ui-scale)); color: #a7f3d0; }
         
         .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
         .select-group {
@@ -831,53 +824,6 @@
             font-weight: 600;
             color: #065f46;
         }
-        .topbar-left {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            min-width: 0;
-            flex-wrap: wrap;
-        }
-        .topbar-right {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-        .active-module-pill {
-            font-size: calc(12.5px * var(--ui-scale));
-            font-weight: 700;
-            color: #064e3b;
-            background: linear-gradient(135deg, #ecfdf5, #f0fdfa);
-            padding: calc(5px * var(--ui-scale)) calc(12px * var(--ui-scale));
-            border-radius: 8px;
-            border: 1px solid #a7f3d0;
-            border-left: 4px solid #0d9488;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            box-shadow: 0 1px 2px rgba(6, 78, 59, 0.06);
-        }
-        .sidebar-mode-badge {
-            font-size: calc(11px * var(--ui-scale));
-            font-weight: 600;
-            color: #334155;
-            background: #f8fafc;
-            border: 1px solid #cbd5e1;
-            border-radius: 8px;
-            padding: calc(5px * var(--ui-scale)) calc(10px * var(--ui-scale));
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            transition: all 0.18s ease;
-        }
-        .sidebar-mode-badge:hover {
-            background: #f0fdfa;
-            border-color: #0d9488;
-            color: #0f766e;
-        }
-
         /* Hide legacy horizontal tab-bar */
         .tab-bar {
             display: none !important;
@@ -1320,7 +1266,7 @@
                     </div>
                     <div style="display:flex; flex-direction:column; gap:8px; min-width:220px;">
                         <button type="button" onclick="exportSopJuknisWord()" class="btn btn-amber" style="justify-content:center;">
-                            📝 Unduh SOP & Juknis (.doc)
+                            📝 Unduh SOP & Juknis (.docx)
                         </button>
                         <button type="button" onclick="switchTab('tab-ringkasan')" class="btn btn-teal" style="justify-content:center; border:1px solid #6ee7b7;">
                             📊 Masuk ke Dasbor Mutu →
@@ -1919,7 +1865,7 @@
                     <span class="badge badge-emerald">Pratinjau Dokumen Resmi EDS-PBD (Standar Cetak A4)</span>
                 </div>
                 <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                    <button type="button" onclick="exportToWordDoc()" class="btn btn-teal" title="Unduh dokumen lengkap dalam format Microsoft Word (.doc) agar mudah diedit">📝 Unduh MS Word (.doc)</button>
+                    <button type="button" onclick="exportToWordDoc()" class="btn btn-teal" title="Unduh dokumen lengkap dalam format Microsoft Word (.docx) agar mudah diedit">📝 Unduh MS Word (.docx)</button>
                     <button type="button" onclick="exportArkasToExcel()" class="btn btn-amber" title="Unduh Kertas Kerja RKAS 12 Bulan, Rekap Komponen & Audit Kuota dalam format Excel (.xlsx)">📊 Unduh Excel ARKAS (.xlsx)</button>
                     <button type="button" onclick="openSendToSupervisorModal()" class="btn btn-whatsapp">📲 Kirim WA Pengawas</button>
                     <button type="button" onclick="handlePrintDocument()" class="btn btn-emerald">🖨 Cetak / PDF A4</button>
@@ -2640,6 +2586,18 @@
 
             if (btn) btn.classList.add('active');
             if (content) content.classList.add('active');
+
+            const pill = document.getElementById('activeModuleTitle');
+            if (btn && pill) {
+                pill.textContent = btn.textContent.trim();
+            }
+
+            const idCard = document.getElementById('identityBannerCard');
+            if (idCard) {
+                idCard.style.display = (tabId === 'tab-panduan') ? 'none' : 'block';
+            }
+
+            document.body.classList.remove('sidebar-mobile-open');
 
             if (tabId === 'tab-ringkasan') renderDashboard();
             else if (tabId === 'tab-identifikasi') renderIndicatorsTable();
@@ -3552,125 +3510,6 @@
             }
         }
 
-        function renderArkasTable() {
-            const tbody = document.getElementById('arkasTableBody');
-            if (!tbody) return;
-            tbody.innerHTML = '';
-
-            let grandTotal = 0;
-            let totalTahap1 = 0;
-            let totalTahap2 = 0;
-            let totalBuku = 0;
-            let totalHonor = 0;
-            let totalSarpras = 0;
-
-            (schoolState.arkas || []).forEach((a, idx) => {
-                computeArkasRowTahap(a);
-                grandTotal += a.total;
-                totalTahap1 += a.tahap1;
-                totalTahap2 += a.tahap2;
-
-                const cat = classifyArkasItemCategory(a);
-                if (cat === "buku") totalBuku += a.total;
-                else if (cat === "honor") totalHonor += a.total;
-                else if (cat === "sarpras") totalSarpras += a.total;
-
-                const tr = document.createElement('tr');
-                tr.innerHTML = `
-                    ${ce('arkas', idx, 'kegiatanRkt', a.kegiatanRkt)}
-                    ${ce('arkas', idx, 'kodeArkas', a.kodeArkas)}
-                    ${ce('arkas', idx, 'uraian', a.uraian)}
-                    <td contenteditable="true" style="text-align:center; background:#eff6ff; font-weight:700;" onblur="setArkasVolSemester(${idx},'vol1',this.textContent)">${a.vol1}</td>
-                    <td contenteditable="true" style="text-align:center; background:#f5f3ff; font-weight:700;" onblur="setArkasVolSemester(${idx},'vol2',this.textContent)">${a.vol2}</td>
-                    ${ce('arkas', idx, 'satuan', a.satuan)}
-                    ${ce('arkas', idx, 'price', a.price)}
-                    <td class="nowrap" style="font-weight:600; color:#1d4ed8;">Rp ${a.tahap1.toLocaleString('id-ID')}</td>
-                    <td class="nowrap" style="font-weight:600; color:#6d28d9;">Rp ${a.tahap2.toLocaleString('id-ID')}</td>
-                    <td class="nowrap" style="font-weight:700; color:#0d9488;">Rp ${a.total.toLocaleString('id-ID')}</td>
-                    <td style="text-align:center;"><button type="button" onclick="removeArkas(${idx})" class="btn btn-sm btn-rose">✕</button></td>
-                `;
-                tbody.appendChild(tr);
-            });
-
-            document.getElementById('arkasTahap1Sum').textContent = `Rp ${totalTahap1.toLocaleString('id-ID')}`;
-            document.getElementById('arkasTahap2Sum').textContent = `Rp ${totalTahap2.toLocaleString('id-ID')}`;
-            document.getElementById('arkasTotalSum').textContent = `Rp ${grandTotal.toLocaleString('id-ID')}`;
-            document.getElementById('arkasTotalTop').textContent = `Rp ${grandTotal.toLocaleString('id-ID')}`;
-            if (document.getElementById('arkasTahap1Top')) document.getElementById('arkasTahap1Top').textContent = `Rp ${totalTahap1.toLocaleString('id-ID')}`;
-            if (document.getElementById('arkasTahap2Top')) document.getElementById('arkasTahap2Top').textContent = `Rp ${totalTahap2.toLocaleString('id-ID')}`;
-            if (document.getElementById('arkasTahapTotalTop')) document.getElementById('arkasTahapTotalTop').textContent = `Rp ${grandTotal.toLocaleString('id-ID')}`;
-
-            const pagu = parseFloat(schoolState.paguBosp) || 0;
-            const statusSekolah = schoolState.schoolStatus || detectSchoolStatusFromName(schoolState.schoolName) || "Negeri";
-            const maxHonorRatio = statusSekolah === "Swasta" ? 0.40 : 0.20;
-            const maxHonorPctLabel = statusSekolah === "Swasta" ? "40%" : "20%";
-
-            const sisa = pagu - grandTotal;
-            const sisaEl = document.getElementById('sisaPaguBosp');
-            sisaEl.textContent = `Sisa: Rp ${sisa.toLocaleString('id-ID')}`;
-            sisaEl.style.color = sisa < 0 ? '#dc2626' : '#059669';
-
-            const minBukuRp = Math.ceil(pagu * 0.10);
-            const maxHonorRp = Math.floor(pagu * maxHonorRatio);
-            const maxSarprasRp = Math.floor(pagu * 0.20);
-
-            const pctBuku = pagu > 0 ? (totalBuku / pagu) * 100 : 0;
-            const pctHonor = pagu > 0 ? (totalHonor / pagu) * 100 : 0;
-            const pctSarpras = pagu > 0 ? (totalSarpras / pagu) * 100 : 0;
-
-            const bukuBox = document.getElementById('quotaBukuBox');
-            const isBukuOk = pagu > 0 ? totalBuku >= minBukuRp : true;
-            bukuBox.className = `quota-pill ${isBukuOk ? 'ok' : 'warn'}`;
-            document.getElementById('quotaBukuVal').textContent = `Rp ${totalBuku.toLocaleString('id-ID')} (${pctBuku.toFixed(1)}%)`;
-            const bukuNote = document.getElementById('quotaBukuNote');
-            bukuNote.style.color = isBukuOk ? '#065f46' : '#991b1b';
-            bukuNote.textContent = isBukuOk
-                ? `✓ Terpenuhi (Minimal Rp ${minBukuRp.toLocaleString('id-ID')})`
-                : `⚠ Kurang Rp ${(minBukuRp - totalBuku).toLocaleString('id-ID')} dari batas min. 10%`;
-
-            const honorBox = document.getElementById('quotaHonorBox');
-            const isHonorOk = totalHonor <= maxHonorRp;
-            honorBox.className = `quota-pill ${isHonorOk ? 'ok' : 'warn'}`;
-            document.getElementById('quotaHonorTarget').textContent = `Maks. ${maxHonorPctLabel} (${statusSekolah})`;
-            document.getElementById('quotaHonorVal').textContent = `Rp ${totalHonor.toLocaleString('id-ID')} (${pctHonor.toFixed(1)}%)`;
-            const honorNote = document.getElementById('quotaHonorNote');
-            honorNote.style.color = isHonorOk ? '#065f46' : '#991b1b';
-            honorNote.textContent = isHonorOk
-                ? `✓ Aman (Batas maks. Rp ${maxHonorRp.toLocaleString('id-ID')})`
-                : `⚠ Melebihi batas maks. ${maxHonorPctLabel} sebesar Rp ${(totalHonor - maxHonorRp).toLocaleString('id-ID')}`;
-
-            const sarprasBox = document.getElementById('quotaSarprasBox');
-            const isSarprasOk = totalSarpras <= maxSarprasRp;
-            sarprasBox.className = `quota-pill ${isSarprasOk ? 'ok' : 'warn'}`;
-            document.getElementById('quotaSarprasVal').textContent = `Rp ${totalSarpras.toLocaleString('id-ID')} (${pctSarpras.toFixed(1)}%)`;
-            const sarprasNote = document.getElementById('quotaSarprasNote');
-            sarprasNote.style.color = isSarprasOk ? '#065f46' : '#991b1b';
-            sarprasNote.textContent = isSarprasOk
-                ? `✓ Aman (Batas maks. Rp ${maxSarprasRp.toLocaleString('id-ID')})`
-                : `⚠ Melebihi batas maks. 20% sebesar Rp ${(totalSarpras - maxSarprasRp).toLocaleString('id-ID')}`;
-        }
-
-        function addArkasRow() {
-            if (!schoolState.arkas) schoolState.arkas = [];
-            const statusSekolah = schoolState.schoolStatus || detectSchoolStatusFromName(schoolState.schoolName) || "Negeri";
-            schoolState.arkas.push(computeArkasRowTahap({
-                kegiatanRkt: statusSekolah === "Swasta"
-                    ? "Pembayaran Honorarium Rutin Bulanan Guru/Tendik Non-ASN (12 Bulan)"
-                    : "Pembayaran Honorarium Rutin Bulanan GTK Honor Murni (12 Bulan)",
-                kodeArkas: "07.12.01",
-                uraian: statusSekolah === "Swasta"
-                    ? "Honorarium Rutin Guru/Tendik Non-ASN (1 Orang × 12 Bulan)"
-                    : "Honorarium Rutin GTK Honor Murni (1 Orang × 12 Bulan)",
-                sumberDana: "BOSP Reguler",
-                vol1: 6,
-                vol2: 6,
-                vol: 12,
-                satuan: "Orang/Bulan",
-                price: 500000
-            }));
-            persist();
-            renderArkasTable();
-        }
 
         function removeArkas(idx) {
             schoolState.arkas.splice(idx, 1);
@@ -3779,16 +3618,17 @@
                 aBody.innerHTML = '';
                 let sumArkas = 0, sumT1 = 0, sumT2 = 0;
                 (schoolState.arkas || []).forEach(a => {
-                    computeArkasRowTahap(a);
+                    normalizeArkasItem12Months(a);
                     sumArkas += a.total;
                     sumT1 += a.tahap1;
                     sumT2 += a.tahap2;
+                    const activeMonths = (a.monthAmounts || []).filter(v => v > 0).length;
                     aBody.innerHTML += `
                         <tr>
                             <td>${esc(a.kegiatanRkt)}</td>
                             <td style="font-weight:700; text-align:center;">${esc(a.kodeArkas)}</td>
                             <td>${esc(a.uraian)}<br><small style="color:#475569;">Tahap I (Jan–Jun): Rp ${a.tahap1.toLocaleString('id-ID')} | Tahap II (Jul–Des): Rp ${a.tahap2.toLocaleString('id-ID')}</small></td>
-                            <td class="nowrap" style="text-align:center;">${a.vol1} + ${a.vol2} ${esc(a.satuan)}</td>
+                            <td class="nowrap" style="text-align:center;">${activeMonths} Bulan (${esc(a.satuan)})</td>
                             <td class="nowrap" style="text-align:right;">Rp ${a.total.toLocaleString('id-ID')}</td>
                         </tr>
                     `;
@@ -4155,7 +3995,7 @@
         }
 
         function exportToFile() {
-            (schoolState.arkas || []).forEach(item => computeArkasRowTahap(item));
+            (schoolState.arkas || []).forEach(item => normalizeArkasItem12Months(item));
             const safeName = (schoolState.schoolName || "Satdik").replace(/[^a-zA-Z0-9\s\-_]/g, "").trim().slice(0, 45).replace(/\s+/g, "_");
             const dataStr = JSON.stringify(schoolState, null, 2);
             const blob = new Blob([dataStr], { type: "application/json" });
@@ -4184,21 +4024,21 @@
                         if (parsed.studentCount) schoolState.studentCount = parseInt(parsed.studentCount) || 150;
                         if (parsed.unitCost) schoolState.unitCost = parseInt(parsed.unitCost) || 1100000;
                         schoolState.paguBosp = (schoolState.studentCount * schoolState.unitCost) + (parseInt(parsed.extraFund) || 0);
-                        schoolState.arkas = parsed.items.map(it => computeArkasRowTahap({
+                        schoolState.arkas = parsed.items.map(it => normalizeArkasItem12Months({
                             kegiatanRkt: it.kegiatan || "Program Benahi PBD",
                             kodeArkas: (it.rekening || "").split(" - ")[0] || "03.03.01",
                             uraian: it.uraian || "",
                             sumberDana: "BOSP Reguler",
                             satuan: it.satuan || "Paket",
                             price: parseFloat(it.harga) || 0,
-                            months: Array.isArray(it.months) && it.months.length === 12 ? it.months : [0,0,0,0,0,0,0,0,0,0,0,0]
+                            monthAmounts: Array.isArray(it.months) && it.months.length === 12 ? it.months : [0,0,0,0,0,0,0,0,0,0,0,0]
                         }));
                         persist();
                         syncAllTabsAndUI();
                         showSyncToast(`Backup RKAS "${schoolState.schoolName}" Berhasil Diimpor & Diintegrasikan!`);
                     } else if (parsed && parsed.schoolName && Array.isArray(parsed.indicators)) {
                         sanitizeSchoolRecord(parsed);
-                        (parsed.arkas || []).forEach(item => computeArkasRowTahap(item));
+                        (parsed.arkas || []).forEach(item => normalizeArkasItem12Months(item));
                         schoolState = parsed;
                         persist();
                         syncAllTabsAndUI();
@@ -4207,7 +4047,7 @@
                         const firstId = Object.keys(parsed.schools)[0];
                         if (firstId && parsed.schools[firstId]) {
                             sanitizeSchoolRecord(parsed.schools[firstId]);
-                            (parsed.schools[firstId].arkas || []).forEach(item => computeArkasRowTahap(item));
+                            (parsed.schools[firstId].arkas || []).forEach(item => normalizeArkasItem12Months(item));
                             schoolState = parsed.schools[firstId];
                             persist();
                             syncAllTabsAndUI();
@@ -4507,7 +4347,7 @@
             if (!silent) showSyncToast('Pagu RKAS 12 Bulan Seimbang 100% (SPMB Terisi, Buku ≥ 10%, Sisa Pagu Rp 0)!');
         }
 
-        renderArkasTable = function() {
+        function renderArkasTable() {
             renderKomponenMiniGrid();
             const tbody = document.getElementById('arkasTableBody');
             if (!tbody) return;
@@ -4614,7 +4454,7 @@
                 `⚠ Melebihi batas maks. 20% sebesar Rp ${(totalSarpras - maxSarprasRp).toLocaleString('id-ID')}`);
         };
 
-        addArkasRow = function() {
+        function addArkasRow() {
             if (!schoolState.arkas) schoolState.arkas = [];
             const statusSekolah = schoolState.schoolStatus || detectSchoolStatusFromName(schoolState.schoolName) || "Negeri";
             schoolState.arkas.push(normalizeArkasItem12Months({
@@ -5150,39 +4990,333 @@ Setiap objek JSON wajib memiliki key: "indikator", "why1", "why2", "why3", "root
             }
         }
 
-        function exportToWordDoc() {
-            renderSingleReportView();
-            const container = document.getElementById('reportSingleContainer');
-            if (!container) return;
+        /* ==========================================================================
+           GENERATOR FILE .DOCX ASLI (OPENXML) — KOMPATIBEL WORD ANDROID & GOOGLE DOCS
+           ========================================================================== */
+        function xmlEscapeDocx(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&apos;');
+        }
 
-            const safeName = (schoolState.schoolName || 'Satdik').replace(/[^a-zA-Z0-9\s\-_]/g, '').trim().slice(0, 45).replace(/\s+/g, '_');
-            const wordHtml = `
-                <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
-                <head><meta charset='utf-8'><title>Dokumen EDS-PBD ${esc(schoolState.schoolName)}</title>
-                <style>
-                    body { font-family: 'Calibri', 'Arial', sans-serif; font-size: 11pt; color: #111827; line-height: 1.4; }
-                    .report-kop { text-align: center; border-bottom: 3px double #0f172a; padding-bottom: 10px; margin-bottom: 16px; }
-                    .report-kop h2 { font-size: 14pt; margin: 0; text-transform: uppercase; }
-                    .report-kop h3 { font-size: 11pt; margin: 4px 0; color: #065f46; text-transform: uppercase; }
-                    .report-section-title { font-size: 11.5pt; font-weight: bold; color: #064e3b; background-color: #ecfdf5; border-left: 4px solid #0d9488; padding: 5px 8px; margin-top: 16px; margin-bottom: 6px; text-transform: uppercase; }
-                    table.report-table { width: 100%; border-collapse: collapse; margin-bottom: 12px; font-size: 9.5pt; }
-                    table.report-table th { background-color: #e2e8f0; border: 1px solid #64748b; padding: 5px 6px; font-weight: bold; text-align: left; }
-                    table.report-table td { border: 1px solid #64748b; padding: 5px 6px; vertical-align: top; }
-                    table.sig-table { width: 100%; border: none; border-collapse: collapse; margin-top: 24px; }
-                    table.sig-table td { text-align: center; border: none; vertical-align: top; font-size: 10pt; padding: 6px 10px; }
-                    .sig-space { height: 54px; }
-                </style></head>
-                <body>${container.innerHTML}</body></html>
-            `;
+        function makeDocxParagraph(text, opts = {}) {
+            const {
+                bold = false,
+                italic = false,
+                underline = false,
+                size = 21,
+                color = '111827',
+                align = 'left',
+                spaceBefore = 40,
+                spaceAfter = 80,
+                shadingFill = null,
+                borderBottom = false
+            } = opts;
 
-            const blob = new Blob(['\ufeff', wordHtml], { type: 'application/msword;charset=utf-8' });
+            const jc = align !== 'left' ? `<w:jc w:val="${align}"/>` : '';
+            const shd = shadingFill ? `<w:shd w:val="clear" w:color="auto" w:fill="${shadingFill}"/>` : '';
+            const pBdr = borderBottom
+                ? `<w:pBdr><w:bottom w:val="double" w:sz="12" w:space="4" w:color="0F172A"/></w:pBdr>`
+                : '';
+
+            const lines = String(text ?? '').split('\n');
+            const runs = lines.map((line, idx) => {
+                const br = idx > 0 ? '<w:br/>' : '';
+                return `<w:r>
+                    <w:rPr>
+                        <w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+                        ${bold ? '<w:b/>' : ''}
+                        ${italic ? '<w:i/>' : ''}
+                        ${underline ? '<w:u w:val="single"/>' : ''}
+                        <w:color w:val="${color}"/>
+                        <w:sz w:val="${size}"/><w:szCs w:val="${size}"/>
+                    </w:rPr>
+                    ${br}<w:t xml:space="preserve">${xmlEscapeDocx(line)}</w:t>
+                </w:r>`;
+            }).join('');
+
+            return `<w:p>
+                <w:pPr>
+                    <w:spacing w:before="${spaceBefore}" w:after="${spaceAfter}"/>
+                    ${jc}${shd}${pBdr}
+                </w:pPr>
+                ${runs}
+            </w:p>`;
+        }
+
+        function makeDocxTable(headers, rows, options = {}) {
+            const { colWidths = [], noBorders = false, colAligns = [] } = options;
+            const totalCols = Math.max(headers.length, rows[0]?.length || 1);
+            const defaultW = Math.floor(9600 / totalCols);
+            const widths = Array.from({ length: totalCols }, (_, i) => colWidths[i] || defaultW);
+
+            const gridCols = widths.map(w => `<w:gridCol w:w="${w}"/>`).join('');
+            const bordersXml = noBorders
+                ? `<w:tblBorders>
+                    <w:top w:val="none" w:sz="0" w:space="0" w:color="auto"/>
+                    <w:left w:val="none" w:sz="0" w:space="0" w:color="auto"/>
+                    <w:bottom w:val="none" w:sz="0" w:space="0" w:color="auto"/>
+                    <w:right w:val="none" w:sz="0" w:space="0" w:color="auto"/>
+                    <w:insideH w:val="none" w:sz="0" w:space="0" w:color="auto"/>
+                    <w:insideV w:val="none" w:sz="0" w:space="0" w:color="auto"/>
+                   </w:tblBorders>`
+                : `<w:tblBorders>
+                    <w:top w:val="single" w:sz="6" w:space="0" w:color="64748B"/>
+                    <w:left w:val="single" w:sz="6" w:space="0" w:color="64748B"/>
+                    <w:bottom w:val="single" w:sz="6" w:space="0" w:color="64748B"/>
+                    <w:right w:val="single" w:sz="6" w:space="0" w:color="64748B"/>
+                    <w:insideH w:val="single" w:sz="4" w:space="0" w:color="94A3B8"/>
+                    <w:insideV w:val="single" w:sz="4" w:space="0" w:color="94A3B8"/>
+                   </w:tblBorders>`;
+
+            let headerRowXml = '';
+            if (headers && headers.length > 0) {
+                const thCells = headers.map((h, idx) => `
+                    <w:tc>
+                        <w:tcPr>
+                            <w:tcW w:w="${widths[idx]}" w:type="dxa"/>
+                            <w:shd w:val="clear" w:color="auto" w:fill="E2E8F0"/>
+                            <w:vAlign w:val="center"/>
+                        </w:tcPr>
+                        ${makeDocxParagraph(h, { bold: true, size: 19, align: colAligns[idx] || 'left', spaceBefore: 20, spaceAfter: 20 })}
+                    </w:tc>`).join('');
+                headerRowXml = `<w:tr><w:trPr><w:tblHeader/></w:trPr>${thCells}</w:tr>`;
+            }
+
+            const bodyRowsXml = rows.map(r => {
+                const isSummaryRow = r.__summary === true;
+                const cells = Array.isArray(r) ? r : (r.cells || []);
+                const tdCells = cells.map((val, idx) => `
+                    <w:tc>
+                        <w:tcPr>
+                            <w:tcW w:w="${widths[idx]}" w:type="dxa"/>
+                            ${isSummaryRow ? '<w:shd w:val="clear" w:color="auto" w:fill="F1F5F9"/>' : ''}
+                            <w:vAlign w:val="top"/>
+                        </w:tcPr>
+                        ${makeDocxParagraph(val, {
+                            bold: isSummaryRow,
+                            size: 19,
+                            align: colAligns[idx] || 'left',
+                            spaceBefore: 20,
+                            spaceAfter: 20
+                        })}
+                    </w:tc>`).join('');
+                return `<w:tr>${tdCells}</w:tr>`;
+            }).join('');
+
+            return `<w:tbl>
+                <w:tblPr>
+                    <w:tblW w:w="9600" w:type="dxa"/>
+                    ${bordersXml}
+                    <w:tblCellMar>
+                        <w:top w:w="70" w:type="dxa"/>
+                        <w:left w:w="90" w:type="dxa"/>
+                        <w:bottom w:w="70" w:type="dxa"/>
+                        <w:right w:w="90" w:type="dxa"/>
+                    </w:tblCellMar>
+                </w:tblPr>
+                <w:tblGrid>${gridCols}</w:tblGrid>
+                ${headerRowXml}
+                ${bodyRowsXml}
+            </w:tbl>`;
+        }
+
+        async function downloadTrueDocxFile(bodyInnerXml, fileName) {
+            if (typeof JSZip === 'undefined') {
+                alert('Pustaka JSZip sedang dimuat. Pastikan koneksi internet aktif saat membuka aplikasi lalu coba kembali.');
+                return;
+            }
+            const zip = new JSZip();
+
+            zip.file('[Content_Types].xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+    <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+    <Default Extension="xml" ContentType="application/xml"/>
+    <Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>
+</Types>`);
+
+            zip.folder('_rels').file('.rels', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+    <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>
+</Relationships>`);
+
+            zip.folder('word').file('document.xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+    <w:body>
+        ${bodyInnerXml}
+        <w:sectPr>
+            <w:pgSz w:w="11906" w:h="16838"/>
+            <w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="708" w:footer="708" w:gutter="0"/>
+        </w:sectPr>
+    </w:body>
+</w:document>`);
+
+            const blob = await zip.generateAsync({
+                type: 'blob',
+                mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+            });
+
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = `Dokumen_EDS_PBD_RKT_RKAS_${safeName}.doc`;
+            a.download = fileName.endsWith('.docx') ? fileName : `${fileName}.docx`;
+            document.body.appendChild(a);
             a.click();
-            URL.revokeObjectURL(url);
-            showSyncToast(`Dokumen MS Word (.doc) "${schoolState.schoolName}" Berhasil Diunduh!`);
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 2000);
+        }
+
+        async function exportToWordDoc() {
+            renderSingleReportView();
+            ensureManagerialState();
+            if (!schoolState.fiveWhy.length) autoGenerateFiveWhy(true);
+            if (!schoolState.rkjm.length) autoGenerateRkjm4Tahun(true);
+            if (!schoolState.akreditasi.length) autoMapAkreditasiBanPdm(true);
+
+            const sch = schoolState || {};
+            const safeName = (sch.schoolName || 'Satdik').replace(/[^a-zA-Z0-9\s\-_]/g, '').trim().slice(0, 45).replace(/\s+/g, '_');
+
+            const kekuatan = (sch.indicators || []).filter(i => i.capaian === 'Baik').map(i => getShortIndicatorCaption(i).replace(/^[A-E]\.\d+\s+/, '')).join(', ') || 'indikator dasar';
+            const prioritas = (sch.indicators || []).filter(i => i.capaian !== 'Baik').map(i => getShortIndicatorCaption(i).replace(/^[A-E]\.\d+\s+/, '')).join(', ') || 'penguatan berkelanjutan';
+
+            const parts = [];
+            parts.push(makeDocxParagraph('DOKUMEN EVALUASI DIRI SEKOLAH (EDS), PERENCANAAN BERBASIS DATA (PBD), RKT, RKAS & RKJM', {
+                bold: true, size: 26, align: 'center', spaceAfter: 40
+            }));
+            parts.push(makeDocxParagraph(`${(sch.schoolName || 'SATUAN PENDIDIKAN').toUpperCase()} (${sch.schoolStatus || 'Negeri'})`, {
+                bold: true, size: 24, color: '065F46', align: 'center', spaceAfter: 40
+            }));
+            parts.push(makeDocxParagraph(`NPSN: ${sch.npsn || '-'} | Jenjang: ${sch.jenjang || '-'} | Tahun Rapor: ${sch.evalYear || '-'} | Tahun Pelajaran: ${sch.targetTP || '-'}`, {
+                size: 20, align: 'center', spaceAfter: 140, borderBottom: true
+            }));
+
+            parts.push(makeDocxParagraph('RINGKASAN EKSEKUTIF HASIL EDS-PBD', {
+                bold: true, size: 22, color: '064E3B', shadingFill: 'ECFDF5', spaceBefore: 120, spaceAfter: 80
+            }));
+            parts.push(makeDocxParagraph(
+                `Berdasarkan hasil Evaluasi Diri Satuan Pendidikan (EDS) yang disusun oleh Kepala Sekolah bersama Tim Penjaminan Mutu Sekolah (TPS) ${sch.schoolName || '-'} (${sch.schoolStatus || 'Negeri'}) terhadap Rapor Pendidikan tahun ${sch.evalYear || '-'}, satuan pendidikan memiliki kekuatan pada indikator ${kekuatan}, serta menetapkan prioritas pembenahan tahunan (12 bulan) pada indikator ${prioritas} guna akselerasi pemenuhan 8 Standar Nasional Pendidikan (SNP).`,
+                { size: 21, spaceAfter: 120 }
+            ));
+
+            parts.push(makeDocxParagraph('I. IDENTIFIKASI PRIORITAS & REFLEKSI AKAR MASALAH (EDS-PBD)', {
+                bold: true, size: 22, color: '064E3B', shadingFill: 'ECFDF5', spaceBefore: 140, spaceAfter: 80
+            }));
+            const reflRows = (sch.reflections || []).map((r, i) => [
+                String(i + 1), r.indicator || '-', r.fact || '-', r.subIndicator || '-', r.cause || '-', r.evidence || '-'
+            ]);
+            parts.push(makeDocxTable(
+                ['No', 'Indikator Prioritas', 'Fakta / Capaian', 'Sub-Indikator', 'Akar Masalah', 'Bukti Fisik'],
+                reflRows.length ? reflRows : [['-', 'Belum ada data refleksi', '-', '-', '-', '-']],
+                { colWidths: [550, 1750, 1600, 1700, 2200, 1800], colAligns: ['center', 'left', 'left', 'left', 'left', 'left'] }
+            ));
+
+            parts.push(makeDocxParagraph('II. RENCANA KERJA TAHUNAN (RKT) — PROGRAM PEMBENAHAN 12 BULAN', {
+                bold: true, size: 22, color: '064E3B', shadingFill: 'ECFDF5', spaceBefore: 160, spaceAfter: 80
+            }));
+            const rktRows = (sch.rkt || []).map(r => [
+                r.bidang || '-', r.program || '-', r.kegiatan || '-', r.pj || '-', r.target || '-'
+            ]);
+            parts.push(makeDocxTable(
+                ['Standar (SNP)', 'Program Pembenahan', 'Kegiatan Benahi', 'Penanggung Jawab', 'Target Capaian'],
+                rktRows.length ? rktRows : [['-', 'Belum ada data RKT', '-', '-', '-']],
+                { colWidths: [1600, 2100, 2500, 1600, 1800] }
+            ));
+
+            parts.push(makeDocxParagraph('III. RENCANA KEGIATAN DAN ANGGARAN SEKOLAH (RKAS / ARKAS BOSP)', {
+                bold: true, size: 22, color: '064E3B', shadingFill: 'ECFDF5', spaceBefore: 160, spaceAfter: 80
+            }));
+            let sumArkas = 0, sumT1 = 0, sumT2 = 0;
+            const arkasRows = (sch.arkas || []).map(a => {
+                normalizeArkasItem12Months(a);
+                sumArkas += a.total;
+                sumT1 += a.tahap1;
+                sumT2 += a.tahap2;
+                const activeMonths = (a.monthAmounts || []).filter(v => v > 0).length;
+                return [
+                    a.kegiatanRkt || '-',
+                    a.kodeArkas || '-',
+                    `${a.uraian || '-'}\n(Tahap I: Rp ${a.tahap1.toLocaleString('id-ID')} | Tahap II: Rp ${a.tahap2.toLocaleString('id-ID')})`,
+                    `${activeMonths} Bln (${a.satuan || '-'})`,
+                    `Rp ${a.total.toLocaleString('id-ID')}`
+                ];
+            });
+            arkasRows.push({
+                __summary: true,
+                cells: [
+                    'TOTAL ANGGARAN TAHUNAN',
+                    '-',
+                    `Tahap I: Rp ${sumT1.toLocaleString('id-ID')} | Tahap II: Rp ${sumT2.toLocaleString('id-ID')}`,
+                    '12 Bulan',
+                    `Rp ${sumArkas.toLocaleString('id-ID')}`
+                ]
+            });
+            parts.push(makeDocxTable(
+                ['Kegiatan RKT', 'Kode ARKAS', 'Uraian Belanja & Tahapan', 'Volume', 'Total Anggaran'],
+                arkasRows,
+                { colWidths: [2100, 1250, 3150, 1300, 1800], colAligns: ['left', 'center', 'left', 'center', 'right'] }
+            ));
+
+            parts.push(makeDocxParagraph('IV. ANALISIS AKAR MASALAH MENDALAM (5-WHY ANALYSIS)', {
+                bold: true, size: 22, color: '064E3B', shadingFill: 'ECFDF5', spaceBefore: 160, spaceAfter: 80
+            }));
+            const fwRows = (sch.fiveWhy || []).map((r, i) => [
+                String(i + 1), r.indikator || '-', `${r.why1 || ''} → ${r.why2 || ''} → ${r.why3 || ''}`, r.rootCause || '-', r.solusi || '-'
+            ]);
+            parts.push(makeDocxTable(
+                ['No', 'Indikator', 'Penelusuran (Why 1–3)', 'Akar Masalah Utama', 'Solusi Strategis'],
+                fwRows.length ? fwRows : [['-', 'Belum ada data 5-Why', '-', '-', '-']],
+                { colWidths: [550, 1750, 2600, 2300, 2400], colAligns: ['center', 'left', 'left', 'left', 'left'] }
+            ));
+
+            parts.push(makeDocxParagraph('V. RENCANA KERJA JANGKA MENENGAH (RKJM 4 TAHUN)', {
+                bold: true, size: 22, color: '064E3B', shadingFill: 'ECFDF5', spaceBefore: 160, spaceAfter: 80
+            }));
+            let totalRkjm4 = 0;
+            const rkjmRows = (sch.rkjm || []).map(r => {
+                const est = Number(r.anggaran4Thn || 0);
+                totalRkjm4 += est;
+                return [r.snp || '-', r.program || '-', r.t1 || '-', r.t2 || '-', r.t3 || '-', r.t4 || '-', `Rp ${est.toLocaleString('id-ID')}`];
+            });
+            rkjmRows.push({
+                __summary: true,
+                cells: ['TOTAL PROYEKSI RKJM 4 TAHUN', '-', '-', '-', '-', '-', `Rp ${totalRkjm4.toLocaleString('id-ID')}`]
+            });
+            parts.push(makeDocxTable(
+                ['SNP', 'Program Strategis', 'Tahun 1', 'Tahun 2', 'Tahun 3', 'Tahun 4', 'Proyeksi 4 Thn'],
+                rkjmRows,
+                { colWidths: [1300, 2100, 1150, 1150, 1150, 1150, 1600], colAligns: ['left', 'left', 'left', 'left', 'left', 'left', 'right'] }
+            ));
+
+            parts.push(makeDocxParagraph('VI. PEMETAAN KESIAPAN AKREDITASI (INSTRUMEN BAN-PDM)', {
+                bold: true, size: 22, color: '064E3B', shadingFill: 'ECFDF5', spaceBefore: 160, spaceAfter: 80
+            }));
+            const akrRows = (sch.akreditasi || []).map(r => [
+                r.komponen || '-', `${r.indikator || '-'} (${r.skor || '-'})`, r.bukti || '-', r.status || '-'
+            ]);
+            parts.push(makeDocxTable(
+                ['Komponen Akreditasi', 'Butir / Indikator', 'Bukti Fisik Pendukung', 'Status'],
+                akrRows.length ? akrRows : [['-', 'Belum ada data pemetaan akreditasi', '-', '-']],
+                { colWidths: [2000, 2800, 3400, 1400], colAligns: ['left', 'left', 'left', 'center'] }
+            ));
+
+            const pengawas = sch.supervisorName || 'Ida Faridlah Sulaeman';
+            const kepsek = sch.kepsekName || '( ________________________ )';
+            const kepsekNip = sch.kepsekNIP ? `NIP. ${sch.kepsekNIP}` : 'NIP. ........................................';
+            parts.push(makeDocxParagraph('', { spaceBefore: 160, spaceAfter: 40 }));
+            parts.push(makeDocxTable(
+                [],
+                [[
+                    `Mengetahui / Menyetujui,\nPengawas Sekolah Pembina\n\n\n\n${pengawas}`,
+                    `Disahkan oleh,\nKepala ${sch.schoolName || 'Satuan Pendidikan'}\n\n\n\n${kepsek}\n${kepsekNip}`
+                ]],
+                { noBorders: true, colWidths: [4800, 4800], colAligns: ['center', 'center'] }
+            ));
+
+            await downloadTrueDocxFile(parts.join('\n'), `Dokumen_EDS_PBD_RKT_RKAS_${safeName}.docx`);
+            showSyncToast(`Dokumen MS Word (.docx) "${sch.schoolName}" Berhasil Diunduh!`);
         }
 
         function exportArkasToExcel() {
@@ -5330,8 +5464,8 @@ Setiap objek JSON wajib memiliki key: "indikator", "why1", "why2", "why3", "root
             window.addEventListener('resize', applySidebarPreferences);
         }
 
-        // Ekspor SOP & Juknis Satdik ke Microsoft Word (.doc)
-        function exportSopJuknisWord() {
+        // Ekspor SOP & Juknis Satdik ke Microsoft Word (.docx)
+        async function exportSopJuknisWord() {
             const sch = schoolState || {};
             const schName = sch.schoolName || 'Satuan Pendidikan';
             const npsn = sch.npsn || '-';
@@ -5342,69 +5476,47 @@ Setiap objek JSON wajib memiliki key: "indikator", "why1", "why2", "why3", "root
             const tpsLeader = sch.tpsLeaderName || '( .................................................. )';
             const pengawas = sch.supervisorName || '( .................................................. )';
 
-            const wordHtml = `
-                <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
-                <head><meta charset='utf-8'><title>SOP dan Juknis SIPBD-MUTU SATDIK 8 SNP</title>
-                <style>
-                    body { font-family: 'Calibri', 'Arial', sans-serif; font-size: 11pt; color: #1e293b; line-height: 1.45; }
-                    table { width: 100%; border-collapse: collapse; margin: 10px 0; }
-                    th, td { border: 1px solid #94a3b8; padding: 6px 8px; vertical-align: top; font-size: 10pt; }
-                    th { background-color: #e2e8f0; font-weight: bold; }
-                    h2 { color: #064e3b; margin-bottom: 4px; }
-                    h3 { color: #0f766e; border-bottom: 1.5px solid #0d9488; padding-bottom: 3px; margin-top: 14px; }
-                </style></head>
-                <body>
-                    <h2>STANDAR OPERASIONAL PROSEDUR (SOP) & PETUNJUK TEKNIS</h2>
-                    <p><strong>Penyusunan EDS-PBD, RKT, RKAS BOSP, RKJM & Kesiapan Akreditasi (SIPBD-MUTU SATDIK 8 SNP)</strong><br>
-                    Satuan Pendidikan: <strong>${esc(schName)}</strong> (NPSN: ${esc(npsn)} | Jenjang: ${esc(jenjang)} | TP: ${esc(targetTP)})</p>
-                    <h3>I. Alur Kerja Baku (6 Tahapan Penyusunan di Satuan Pendidikan)</h3>
-                    <table>
-                        <thead><tr><th>Tahap</th><th>Aktivitas Utama</th><th>Pelaksana & Uraian Teknis</th><th>Keluaran</th></tr></thead>
-                        <tbody>
-                            <tr><td>Tahap 1</td><td>Penyiapan Profil & Pagu BOSP</td><td>Kepala Sekolah & Operator mengisi identitas sekolah, TPS, Pengawas Pembina, status sekolah, dan jumlah siswa BOSP.</td><td>Profil Satdik & Pagu BOSP</td></tr>
-                            <tr><td>Tahap 2</td><td>Ekstraksi Rapor Pendidikan & 8 SNP</td><td>Tim TPS mengunggah file Excel Rapor Pendidikan untuk pemetaan otomatis ke 8 SNP.</td><td>Peta Capaian 8 SNP</td></tr>
-                            <tr><td>Tahap 3</td><td>Generate Otomatis & Refleksi TPS</td><td>Menjalankan Generate Otomatis Semua Modul lalu menyelaraskan refleksi, RKT, RKAS, 5-Why, RKJM & BAN-PDM.</td><td>Draf Siklus PBD Lengkap</td></tr>
-                            <tr><td>Tahap 4</td><td>Audit Kepatuhan RKAS BOSP</td><td>Bendahara BOSP memastikan Buku &ge;10%, Honor &le;20% (Negeri)/40% (Swasta), Sarpras &le;20%, dan Sisa Pagu = Rp 0.</td><td>RKAS 12 Bulan Seimbang</td></tr>
-                            <tr><td>Tahap 5</td><td>Monev Internal TPS</td><td>Ketua TPS mencatat progres keterlaksanaan RKT dan kelengkapan bukti fisik akreditasi.</td><td>Laporan Monev Internal</td></tr>
-                            <tr><td>Tahap 6</td><td>Ekspor & Sinkronisasi Pengawas</td><td>Mengunduh berkas JSON dan mengirimkannya ke Pengawas Pembina untuk divalidasi di SIPBD-MUTU 8 SNP PRO.</td><td>Dokumen & Berkas (.json)</td></tr>
-                        </tbody>
-                    </table>
-                    <table style="border:none; margin-top:24px;">
-                        <tr>
-                            <td style="border:none; text-align:center;">Mengetahui,<br>Pengawas Sekolah Pembina<br><br><br><br><u><strong>${esc(pengawas)}</strong></u></td>
-                            <td style="border:none; text-align:center;">Ketua TPS / Koordinator PBD<br><br><br><br><br><u><strong>${esc(tpsLeader)}</strong></u></td>
-                            <td style="border:none; text-align:center;">Kepala Sekolah,<br><br><br><br><br><u><strong>${esc(kepsek)}</strong></u><br>${esc(kepsekNip)}</td>
-                        </tr>
-                    </table>
-                </body></html>
-            `;
-            const blob = new Blob(['\ufeff', wordHtml], { type: 'application/msword' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = `SOP_Juknis_SIPBD_SATDIK_${schName.replace(/[^a-z0-9]/gi, '_')}.doc`;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
-            showSyncToast("Dokumen SOP & Juknis (.doc) berhasil diunduh.");
+            const parts = [
+                makeDocxParagraph('STANDAR OPERASIONAL PROSEDUR (SOP) & PETUNJUK TEKNIS', {
+                    bold: true, size: 26, color: '064E3B', align: 'center', spaceAfter: 40
+                }),
+                makeDocxParagraph('Penyusunan EDS-PBD, RKT, RKAS BOSP, RKJM & Kesiapan Akreditasi (SIPBD-MUTU SATDIK 8 SNP)', {
+                    bold: true, size: 21, align: 'center', spaceAfter: 40
+                }),
+                makeDocxParagraph(`Satuan Pendidikan: ${schName} | NPSN: ${npsn} | Jenjang: ${jenjang} | TP: ${targetTP}`, {
+                    size: 20, align: 'center', spaceAfter: 140, borderBottom: true
+                }),
+                makeDocxParagraph('I. ALUR KERJA BAKU (6 TAHAPAN PENYUSUNAN DI SATUAN PENDIDIKAN)', {
+                    bold: true, size: 22, color: '0F766E', shadingFill: 'ECFDF5', spaceBefore: 120, spaceAfter: 80
+                }),
+                makeDocxTable(
+                    ['Tahap', 'Aktivitas Utama', 'Pelaksana & Uraian Teknis', 'Keluaran'],
+                    [
+                        ['Tahap 1', 'Penyiapan Profil & Pagu BOSP', 'Kepala Sekolah & Operator mengisi identitas sekolah, TPS, Pengawas Pembina, status sekolah, dan jumlah siswa BOSP.', 'Profil Satdik & Pagu BOSP'],
+                        ['Tahap 2', 'Ekstraksi Rapor Pendidikan & 8 SNP', 'Tim TPS mengunggah file Excel Rapor Pendidikan untuk pemetaan otomatis ke 8 SNP.', 'Peta Capaian 8 SNP'],
+                        ['Tahap 3', 'Generate Otomatis & Refleksi TPS', 'Menjalankan Generate Otomatis Semua Modul lalu menyelaraskan refleksi, RKT, RKAS, 5-Why, RKJM & BAN-PDM.', 'Draf Siklus PBD Lengkap'],
+                        ['Tahap 4', 'Audit Kepatuhan RKAS BOSP', 'Bendahara BOSP memastikan Buku >= 10%, Honor <= 20% (Negeri) / 40% (Swasta), Sarpras <= 20%, dan Sisa Pagu = Rp 0.', 'RKAS 12 Bulan Seimbang'],
+                        ['Tahap 5', 'Monev Internal TPS', 'Ketua TPS mencatat progres keterlaksanaan RKT dan kelengkapan bukti fisik akreditasi.', 'Laporan Monev Internal'],
+                        ['Tahap 6', 'Ekspor & Sinkronisasi Pengawas', 'Mengunduh berkas JSON dan mengirimkannya ke Pengawas Pembina untuk divalidasi di SIPBD-MUTU 8 SNP PRO.', 'Dokumen & Berkas (.json)']
+                    ],
+                    { colWidths: [1100, 2300, 4200, 2000], colAligns: ['center', 'left', 'left', 'left'] }
+                ),
+                makeDocxParagraph('', { spaceBefore: 180, spaceAfter: 40 }),
+                makeDocxTable(
+                    [],
+                    [[
+                        `Mengetahui,\nPengawas Sekolah Pembina\n\n\n\n${pengawas}`,
+                        `Ketua TPS / Koordinator PBD\n\n\n\n\n${tpsLeader}`,
+                        `Kepala Sekolah,\n\n\n\n\n${kepsek}\n${kepsekNip}`
+                    ]],
+                    { noBorders: true, colWidths: [3200, 3200, 3200], colAligns: ['center', 'center', 'center'] }
+                )
+            ];
+
+            await downloadTrueDocxFile(parts.join('\n'), `SOP_Juknis_SIPBD_SATDIK_${schName.replace(/[^a-z0-9]/gi, '_')}.docx`);
+            showSyncToast('Dokumen SOP & Juknis (.docx) berhasil diunduh.');
         }
 
-        // Enhance switchTab to update topbar active module badge, toggle identity banner visibility & auto-close mobile drawer
-        const _originalSwitchTabFn = switchTab;
-        switchTab = function(tabId) {
-            _originalSwitchTabFn(tabId);
-            const btn = document.getElementById('btn-' + tabId);
-            const pill = document.getElementById('activeModuleTitle');
-            if (btn && pill) {
-                pill.textContent = btn.textContent.trim();
-            }
-            const idCard = document.getElementById('identityBannerCard');
-            if (idCard) {
-                idCard.style.display = (tabId === 'tab-panduan') ? 'none' : 'block';
-            }
-            document.body.classList.remove('sidebar-mobile-open');
-        };
 
         document.addEventListener('DOMContentLoaded', async () => {
             // Tutup modal otomatis saat klik latar gelap di luar kotak atau menekan tombol Esc
