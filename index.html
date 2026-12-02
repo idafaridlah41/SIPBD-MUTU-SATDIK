@@ -349,6 +349,164 @@
         .report-kop {
             text-align: center;
             border-bottom: 3px double #0f172a;
+           .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: clamp(12px, 1.1vw, 16px); }
+        .grid-2-1 { display: grid; grid-template-columns: 1.35fr 1fr; gap: clamp(16px, 1.4vw, 22px); }
+        @media (max-width: 900px) { .grid-2-1 { grid-template-columns: 1fr; } }
+
+        /* Form Controls */
+        .form-group label { display: block; font-size: calc(clamp(10.5px, 0.7vw + 3px, 11.5px) * var(--ui-scale)); font-weight: 700; color: #475569; text-transform: uppercase; letter-spacing: 0.35px; margin-bottom: 5px; }
+        .form-control {
+            width: 100%;
+            max-width: 100%;
+            background-color: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 9px;
+            padding: calc(8px * var(--ui-scale)) calc(12px * var(--ui-scale));
+            font-size: calc(clamp(12px, 0.8vw + 3.5px, 13.5px) * var(--ui-scale));
+            font-weight: 600;
+            color: #1e293b;
+            text-overflow: ellipsis;
+            transition: all 0.18s ease;
+        }
+        .form-control:focus { outline: none; border-color: #0d9488; background-color: white; box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.14); }
+        
+        /* Navigation Tabs */
+        .tab-bar {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+        }
+        @media (max-width: 640px) {
+            .tab-bar { grid-template-columns: repeat(2, 1fr); }
+        }
+        .tab-btn {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 10px 12px;
+            font-size: calc(clamp(11.5px, 0.78vw + 3px, 13px) * var(--ui-scale));
+            font-weight: 600;
+            color: #334155;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            gap: 6px;
+            transition: all 0.2s;
+            line-height: 1.35;
+        }
+        .tab-btn:hover {
+            background-color: #f0fdfa;
+            border-color: #99f6e4;
+            color: #0f766e;
+        }
+        .tab-btn.active {
+            background: linear-gradient(135deg, #0d9488, #065f46);
+            border-color: #0d9488;
+            color: #ffffff;
+            box-shadow: 0 2px 6px rgba(13, 148, 136, 0.28);
+        }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; animation: fadeSlideIn 0.22s ease-out; }
+        @keyframes fadeSlideIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Stats Card */
+        .stat-card {
+            background: linear-gradient(180deg, #ffffff 0%, #f8fbfa 100%);
+            border: 1px solid var(--border-subtle);
+            border-radius: 14px;
+            padding: calc(clamp(14px, 1.3vw, 18px) * var(--ui-scale));
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 4px 12px -4px rgba(15, 23, 42, 0.05);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+        .stat-card:hover { transform: translateY(-2px); border-color: rgba(13, 148, 136, 0.35); box-shadow: 0 10px 20px -6px rgba(15, 23, 42, 0.09); }
+        .stat-title { font-size: calc(clamp(10.5px, 0.7vw + 3px, 11.5px) * var(--ui-scale)); font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.35px; }
+        .stat-value { font-size: calc(clamp(18px, 1.35vw + 5px, 23px) * var(--ui-scale)); font-weight: 800; margin-top: 4px; letter-spacing: -0.35px; }
+        .stat-sub { font-size: calc(clamp(10.5px, 0.7vw + 3px, 11.5px) * var(--ui-scale)); color: #475569; margin-top: 2px; }
+        .stat-icon { width: calc(44px * var(--ui-scale)); height: calc(44px * var(--ui-scale)); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: calc(20px * var(--ui-scale)); flex-shrink: 0; }
+
+        /* BOSP Compliance Quota Box */
+        .quota-pill { background: white; border: 1px solid #cbd5e1; border-radius: 12px; padding: calc(11px * var(--ui-scale)) calc(14px * var(--ui-scale)); display: flex; flex-direction: column; gap: 4px; }
+        .quota-pill.ok { border-color: #6ee7b7; background: linear-gradient(135deg, #ecfdf5, #f0fdf4); }
+        .quota-pill.warn { border-color: #fca5a5; background: linear-gradient(135deg, #fef2f2, #fff1f2); }
+        .quota-header { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: calc(clamp(10.5px, 0.72vw + 3px, 12px) * var(--ui-scale)); font-weight: 700; color: #334155; }
+        .quota-val { font-size: calc(clamp(13px, 0.95vw + 3px, 15px) * var(--ui-scale)); font-weight: 800; color: #0f172a; }
+        .quota-note { font-size: calc(clamp(10.5px, 0.7vw + 3px, 11.5px) * var(--ui-scale)); font-weight: 600; }
+
+        /* 8 SNP Grid Items */
+        .snp-card { border: 1px solid #e2e8f0; border-radius: 12px; padding: calc(13px * var(--ui-scale)); background: #f8fafc; font-size: calc(clamp(11.5px, 0.78vw + 3px, 13px) * var(--ui-scale)); cursor: pointer; transition: all 0.2s ease; position: relative; }
+        .snp-card:hover { transform: translateY(-2px); box-shadow: 0 8px 18px -4px rgba(15, 23, 42, 0.1); }
+        .snp-card.baik { background: linear-gradient(145deg, #ecfdf5, #f0fdf4); border-color: #a7f3d0; color: #065f46; }
+        .snp-card.sedang { background: linear-gradient(145deg, #fffbeb, #fefce8); border-color: #fde68a; color: #92400e; }
+        .snp-card.kurang { background: linear-gradient(145deg, #fef2f2, #fff1f2); border-color: #fecaca; color: #991b1b; }
+        .snp-badge { display: inline-block; font-size: calc(10px * var(--ui-scale)); font-weight: 700; padding: 2px 8px; border-radius: 6px; background: rgba(255,255,255,0.92); }
+
+        /* Tables */
+        .table-responsive { width: 100%; overflow-x: auto; border-radius: 12px; border: 1px solid #dbe4e2; background: #ffffff; }
+        table { width: 100%; border-collapse: collapse; font-size: calc(clamp(11.5px, 0.76vw + 3px, 13px) * var(--ui-scale)); text-align: left; }
+        th { background: linear-gradient(180deg, #f4f8f7 0%, #ebf1ef 100%); color: #1e293b; font-weight: 700; text-transform: uppercase; letter-spacing: 0.28px; padding: calc(10px * var(--ui-scale)) calc(12px * var(--ui-scale)); border-bottom: 1.5px solid #cbd5e1; white-space: nowrap; }
+        td { padding: calc(10px * var(--ui-scale)) calc(12px * var(--ui-scale)); border-bottom: 1px solid #f1f5f9; vertical-align: middle; line-height: 1.5; }
+        tr:hover { background-color: #f6fbf9; }
+        .nowrap { white-space: nowrap; }
+        
+        /* Status Badges */
+        .badge { display: inline-block; padding: 3px 9px; border-radius: 12px; font-size: calc(clamp(10px, 0.68vw + 2.5px, 11px) * var(--ui-scale)); font-weight: 700; white-space: nowrap; }
+        .badge-emerald { background-color: #d1fae5; color: #065f46; }
+        .badge-amber { background-color: #fef3c7; color: #92400e; }
+        .badge-rose { background-color: #ffe4e6; color: #991b1b; }
+        .badge-blue { background-color: #dbeafe; color: #1e40af; }
+
+        /* Section Titles & Helpers */
+        .section-heading { font-size: calc(clamp(14px, 1vw + 4px, 17px) * var(--ui-scale)); font-weight: 800; color: #0f172a; letter-spacing: -0.15px; }
+        .section-subtext { font-size: calc(clamp(11.5px, 0.76vw + 3px, 13px) * var(--ui-scale)); color: #475569; }
+        .prio-item-card { background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%); border: 1px solid #e2e8f0; padding: 11px 13px; border-radius: 10px; display: flex; flex-direction: column; gap: 6px; }
+        .prio-item-snp { font-size: calc(10px * var(--ui-scale)); font-weight: 700; color: #0f766e; }
+        .prio-item-desc { font-weight: 600; font-size: calc(clamp(11.5px, 0.76vw + 3px, 13px) * var(--ui-scale)); line-height: 1.5; color: #0f172a; }
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.55);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            z-index: 60;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        .modal-overlay.open { display: flex !important; animation: fadeSlideIn 0.18s ease-out; }
+        .modal-body { background: white; border-radius: 16px; max-width: 750px; width: 100%; max-height: 85vh; overflow-y: auto; padding: 24px; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.18); position: relative; font-size: calc(13px * var(--ui-scale)); }
+        .modal-close { position: absolute; top: 14px; right: 14px; background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 8px; width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700; color: #475569; cursor: pointer; transition: all 0.15s ease; z-index: 5; }
+        .modal-close:hover { background: #ffe4e6; border-color: #fda4af; color: #be123c; }
+
+        /* Lembar Dokumen Resmi EDS-PBD (Pratinjau Layar & Cetak A4) */
+        .report-sheet {
+            max-width: 960px;
+            margin: 0 auto 28px auto;
+            padding: 36px 40px !important;
+            background: #ffffff !important;
+            border: 1px solid #cbd5e1 !important;
+            border-radius: 12px !important;
+            box-shadow: 0 12px 30px -8px rgba(15, 23, 42, 0.12) !important;
+            color: #0f172a;
+        }
+        .report-kop {
+            text-align: center;
+            border-bottom: 3px double #0f172a;
             padding-bottom: 14px;
             margin-bottom: 22px;
         }
