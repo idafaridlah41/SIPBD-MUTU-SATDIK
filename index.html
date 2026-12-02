@@ -349,164 +349,6 @@
         .report-kop {
             text-align: center;
             border-bottom: 3px double #0f172a;
-           .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: clamp(12px, 1.1vw, 16px); }
-        .grid-2-1 { display: grid; grid-template-columns: 1.35fr 1fr; gap: clamp(16px, 1.4vw, 22px); }
-        @media (max-width: 900px) { .grid-2-1 { grid-template-columns: 1fr; } }
-
-        /* Form Controls */
-        .form-group label { display: block; font-size: calc(clamp(10.5px, 0.7vw + 3px, 11.5px) * var(--ui-scale)); font-weight: 700; color: #475569; text-transform: uppercase; letter-spacing: 0.35px; margin-bottom: 5px; }
-        .form-control {
-            width: 100%;
-            max-width: 100%;
-            background-color: #f8fafc;
-            border: 1px solid #cbd5e1;
-            border-radius: 9px;
-            padding: calc(8px * var(--ui-scale)) calc(12px * var(--ui-scale));
-            font-size: calc(clamp(12px, 0.8vw + 3.5px, 13.5px) * var(--ui-scale));
-            font-weight: 600;
-            color: #1e293b;
-            text-overflow: ellipsis;
-            transition: all 0.18s ease;
-        }
-        .form-control:focus { outline: none; border-color: #0d9488; background-color: white; box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.14); }
-        
-        /* Navigation Tabs */
-        .tab-bar {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 8px;
-            background: white;
-            border: 1px solid #e2e8f0;
-            border-radius: 12px;
-            padding: 12px;
-            margin-bottom: 20px;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.04);
-        }
-        @media (max-width: 640px) {
-            .tab-bar { grid-template-columns: repeat(2, 1fr); }
-        }
-        .tab-btn {
-            background-color: #f8fafc;
-            border: 1px solid #e2e8f0;
-            border-radius: 8px;
-            padding: 10px 12px;
-            font-size: calc(clamp(11.5px, 0.78vw + 3px, 13px) * var(--ui-scale));
-            font-weight: 600;
-            color: #334155;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            gap: 6px;
-            transition: all 0.2s;
-            line-height: 1.35;
-        }
-        .tab-btn:hover {
-            background-color: #f0fdfa;
-            border-color: #99f6e4;
-            color: #0f766e;
-        }
-        .tab-btn.active {
-            background: linear-gradient(135deg, #0d9488, #065f46);
-            border-color: #0d9488;
-            color: #ffffff;
-            box-shadow: 0 2px 6px rgba(13, 148, 136, 0.28);
-        }
-        .tab-content { display: none; }
-        .tab-content.active { display: block; animation: fadeSlideIn 0.22s ease-out; }
-        @keyframes fadeSlideIn {
-            from { opacity: 0; transform: translateY(4px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* Stats Card */
-        .stat-card {
-            background: linear-gradient(180deg, #ffffff 0%, #f8fbfa 100%);
-            border: 1px solid var(--border-subtle);
-            border-radius: 14px;
-            padding: calc(clamp(14px, 1.3vw, 18px) * var(--ui-scale));
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-            box-shadow: 0 4px 12px -4px rgba(15, 23, 42, 0.05);
-            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-        }
-        .stat-card:hover { transform: translateY(-2px); border-color: rgba(13, 148, 136, 0.35); box-shadow: 0 10px 20px -6px rgba(15, 23, 42, 0.09); }
-        .stat-title { font-size: calc(clamp(10.5px, 0.7vw + 3px, 11.5px) * var(--ui-scale)); font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.35px; }
-        .stat-value { font-size: calc(clamp(18px, 1.35vw + 5px, 23px) * var(--ui-scale)); font-weight: 800; margin-top: 4px; letter-spacing: -0.35px; }
-        .stat-sub { font-size: calc(clamp(10.5px, 0.7vw + 3px, 11.5px) * var(--ui-scale)); color: #475569; margin-top: 2px; }
-        .stat-icon { width: calc(44px * var(--ui-scale)); height: calc(44px * var(--ui-scale)); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: calc(20px * var(--ui-scale)); flex-shrink: 0; }
-
-        /* BOSP Compliance Quota Box */
-        .quota-pill { background: white; border: 1px solid #cbd5e1; border-radius: 12px; padding: calc(11px * var(--ui-scale)) calc(14px * var(--ui-scale)); display: flex; flex-direction: column; gap: 4px; }
-        .quota-pill.ok { border-color: #6ee7b7; background: linear-gradient(135deg, #ecfdf5, #f0fdf4); }
-        .quota-pill.warn { border-color: #fca5a5; background: linear-gradient(135deg, #fef2f2, #fff1f2); }
-        .quota-header { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: calc(clamp(10.5px, 0.72vw + 3px, 12px) * var(--ui-scale)); font-weight: 700; color: #334155; }
-        .quota-val { font-size: calc(clamp(13px, 0.95vw + 3px, 15px) * var(--ui-scale)); font-weight: 800; color: #0f172a; }
-        .quota-note { font-size: calc(clamp(10.5px, 0.7vw + 3px, 11.5px) * var(--ui-scale)); font-weight: 600; }
-
-        /* 8 SNP Grid Items */
-        .snp-card { border: 1px solid #e2e8f0; border-radius: 12px; padding: calc(13px * var(--ui-scale)); background: #f8fafc; font-size: calc(clamp(11.5px, 0.78vw + 3px, 13px) * var(--ui-scale)); cursor: pointer; transition: all 0.2s ease; position: relative; }
-        .snp-card:hover { transform: translateY(-2px); box-shadow: 0 8px 18px -4px rgba(15, 23, 42, 0.1); }
-        .snp-card.baik { background: linear-gradient(145deg, #ecfdf5, #f0fdf4); border-color: #a7f3d0; color: #065f46; }
-        .snp-card.sedang { background: linear-gradient(145deg, #fffbeb, #fefce8); border-color: #fde68a; color: #92400e; }
-        .snp-card.kurang { background: linear-gradient(145deg, #fef2f2, #fff1f2); border-color: #fecaca; color: #991b1b; }
-        .snp-badge { display: inline-block; font-size: calc(10px * var(--ui-scale)); font-weight: 700; padding: 2px 8px; border-radius: 6px; background: rgba(255,255,255,0.92); }
-
-        /* Tables */
-        .table-responsive { width: 100%; overflow-x: auto; border-radius: 12px; border: 1px solid #dbe4e2; background: #ffffff; }
-        table { width: 100%; border-collapse: collapse; font-size: calc(clamp(11.5px, 0.76vw + 3px, 13px) * var(--ui-scale)); text-align: left; }
-        th { background: linear-gradient(180deg, #f4f8f7 0%, #ebf1ef 100%); color: #1e293b; font-weight: 700; text-transform: uppercase; letter-spacing: 0.28px; padding: calc(10px * var(--ui-scale)) calc(12px * var(--ui-scale)); border-bottom: 1.5px solid #cbd5e1; white-space: nowrap; }
-        td { padding: calc(10px * var(--ui-scale)) calc(12px * var(--ui-scale)); border-bottom: 1px solid #f1f5f9; vertical-align: middle; line-height: 1.5; }
-        tr:hover { background-color: #f6fbf9; }
-        .nowrap { white-space: nowrap; }
-        
-        /* Status Badges */
-        .badge { display: inline-block; padding: 3px 9px; border-radius: 12px; font-size: calc(clamp(10px, 0.68vw + 2.5px, 11px) * var(--ui-scale)); font-weight: 700; white-space: nowrap; }
-        .badge-emerald { background-color: #d1fae5; color: #065f46; }
-        .badge-amber { background-color: #fef3c7; color: #92400e; }
-        .badge-rose { background-color: #ffe4e6; color: #991b1b; }
-        .badge-blue { background-color: #dbeafe; color: #1e40af; }
-
-        /* Section Titles & Helpers */
-        .section-heading { font-size: calc(clamp(14px, 1vw + 4px, 17px) * var(--ui-scale)); font-weight: 800; color: #0f172a; letter-spacing: -0.15px; }
-        .section-subtext { font-size: calc(clamp(11.5px, 0.76vw + 3px, 13px) * var(--ui-scale)); color: #475569; }
-        .prio-item-card { background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%); border: 1px solid #e2e8f0; padding: 11px 13px; border-radius: 10px; display: flex; flex-direction: column; gap: 6px; }
-        .prio-item-snp { font-size: calc(10px * var(--ui-scale)); font-weight: 700; color: #0f766e; }
-        .prio-item-desc { font-weight: 600; font-size: calc(clamp(11.5px, 0.76vw + 3px, 13px) * var(--ui-scale)); line-height: 1.5; color: #0f172a; }
-        .modal-overlay {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(15, 23, 42, 0.55);
-            backdrop-filter: blur(4px);
-            -webkit-backdrop-filter: blur(4px);
-            z-index: 60;
-            align-items: center;
-            justify-content: center;
-            padding: 16px;
-        }
-        .modal-overlay.open { display: flex !important; animation: fadeSlideIn 0.18s ease-out; }
-        .modal-body { background: white; border-radius: 16px; max-width: 750px; width: 100%; max-height: 85vh; overflow-y: auto; padding: 24px; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.18); position: relative; font-size: calc(13px * var(--ui-scale)); }
-        .modal-close { position: absolute; top: 14px; right: 14px; background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 8px; width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700; color: #475569; cursor: pointer; transition: all 0.15s ease; z-index: 5; }
-        .modal-close:hover { background: #ffe4e6; border-color: #fda4af; color: #be123c; }
-
-        /* Lembar Dokumen Resmi EDS-PBD (Pratinjau Layar & Cetak A4) */
-        .report-sheet {
-            max-width: 960px;
-            margin: 0 auto 28px auto;
-            padding: 36px 40px !important;
-            background: #ffffff !important;
-            border: 1px solid #cbd5e1 !important;
-            border-radius: 12px !important;
-            box-shadow: 0 12px 30px -8px rgba(15, 23, 42, 0.12) !important;
-            color: #0f172a;
-        }
-        .report-kop {
-            text-align: center;
-            border-bottom: 3px double #0f172a;
             padding-bottom: 14px;
             margin-bottom: 22px;
         }
@@ -1082,6 +924,55 @@
                 display: none !important;
             }
         }
+    
+        /* ==========================================================================
+           FLOATING ACTION DOCK & PANDUAN SOP/JUKNIS (SATDIK v6.3)
+           ========================================================================== */
+        .floating-action-dock {
+            position: fixed;
+            bottom: 18px;
+            right: 20px;
+            z-index: 42;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            background: rgba(6, 78, 59, 0.95);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 8px 12px;
+            border-radius: 14px;
+            border: 1px solid rgba(52, 211, 153, 0.48);
+            box-shadow: 0 14px 30px -6px rgba(6, 78, 59, 0.38);
+            max-width: calc(100vw - 32px);
+        }
+        .floating-action-dock .dock-divider {
+            width: 1px;
+            height: 22px;
+            background: rgba(255, 255, 255, 0.22);
+        }
+        #syncToast {
+            bottom: 78px !important;
+        }
+        @media (max-width: 768px) {
+            .floating-action-dock {
+                left: 12px;
+                right: 12px;
+                bottom: 12px;
+                justify-content: center;
+                padding: 7px 9px;
+                gap: 6px;
+            }
+            #syncToast {
+                bottom: 112px !important;
+            }
+        }
+        @media print {
+            .floating-action-dock {
+                display: none !important;
+            }
+        }
+
     </style>
 </head>
 <body class="theme-satdik sidebar-autohide">
@@ -1106,11 +997,16 @@
             </div>
         </div>
 
-        <div class="sb-section-label">Siklus EDS-PBD & 8 SNP</div>
         <nav class="sb-nav">
+            <div class="sb-section-label" style="padding-top:6px;">Orientasi & Panduan</div>
+            <button type="button" onclick="switchTab('tab-panduan')" id="btn-tab-panduan" class="tab-btn" title="Panduan SOP & Petunjuk Teknis (Kepala Sekolah, TPS & Bendahara BOSP)">
+                <span class="sb-icon">📖</span><span class="sb-label">Panduan SOP & Juknis</span>
+            </button>
             <button type="button" onclick="switchTab('tab-ringkasan')" id="btn-tab-ringkasan" class="tab-btn active" title="Dasbor Mutu Sekolah">
                 <span class="sb-icon">📊</span><span class="sb-label">Dasbor Mutu Sekolah</span>
             </button>
+
+            <div class="sb-section-label">Siklus EDS-PBD & 8 SNP</div>
             <button type="button" onclick="switchTab('tab-identifikasi')" id="btn-tab-identifikasi" class="tab-btn" title="1. Identifikasi & 8 SNP">
                 <span class="sb-icon">1️⃣</span><span class="sb-label">1. Identifikasi & 8 SNP</span>
             </button>
@@ -1123,11 +1019,13 @@
             <button type="button" onclick="switchTab('tab-monev-internal')" id="btn-tab-monev-internal" class="tab-btn" title="4. Monev Internal TPS">
                 <span class="sb-icon">4️⃣</span><span class="sb-label">4. Monev Internal TPS</span>
             </button>
-            <button type="button" onclick="switchTab('tab-manajerial')" id="btn-tab-manajerial" class="tab-btn" title="Manajerial Urgen (5-Why, RKJM & Akreditasi)">
-                <span class="sb-icon">📑</span><span class="sb-label">Manajerial (5-Why, RKJM & BAN)</span>
+
+            <div class="sb-section-label">Pengembangan & Pelaporan</div>
+            <button type="button" onclick="switchTab('tab-manajerial')" id="btn-tab-manajerial" class="tab-btn" title="5. Manajerial (5-Why, RKJM & BAN)">
+                <span class="sb-icon">5️⃣</span><span class="sb-label">5. Manajerial (5-Why, RKJM & BAN)</span>
             </button>
-            <button type="button" onclick="switchTab('tab-laporan')" id="btn-tab-laporan" class="tab-btn" title="Dokumen EDS-PBD & Ekspor">
-                <span class="sb-icon">📋</span><span class="sb-label">Dokumen EDS-PBD & Ekspor</span>
+            <button type="button" onclick="switchTab('tab-laporan')" id="btn-tab-laporan" class="tab-btn" title="6. Dokumen EDS-PBD & Ekspor">
+                <span class="sb-icon">6️⃣</span><span class="sb-label">6. Dokumen EDS-PBD & Ekspor</span>
             </button>
         </nav>
 
@@ -1191,15 +1089,34 @@
             <span style="color:#34d399; margin-right:6px;">✓</span> <span id="syncToastText">Data Rapor & Dokumen PBD Tersimpan!</span>
         </div>
 
-        <!-- SCHOOL & TPS IDENTITY BANNER -->
-        <div class="card no-print">
+        <!-- FLOATING ACTION DOCK (BARIS TOMBOL AKSI MENGAMBANG) -->
+        <div class="floating-action-dock no-print" role="toolbar" aria-label="Aksi Cepat Penyusunan PBD">
+            <button type="button" onclick="openAiUploadModal()" class="btn btn-amber btn-sm" title="Unggah file Excel Rapor Pendidikan sekolah Anda">
+                ✦ Unggah Rapor PBD
+            </button>
+            <button type="button" onclick="generateAllModulesFromCurrentData()" class="btn btn-teal btn-sm" title="Generate otomatis Refleksi, RKT, RKAS, Monev, 5-Why, RKJM & Akreditasi dari data indikator">
+                ⚡ Generate Otomatis Semua Modul
+            </button>
+            <span class="dock-divider"></span>
+            <button type="button" onclick="exportToFile()" class="btn btn-emerald btn-sm" title="Simpan cadangan file JSON atau kirim ke Pengawas Pembina">
+                💾 Simpan JSON
+            </button>
+            <div class="btn btn-slate btn-sm file-btn-wrapper" title="Impor file data JSON dari Pengawas Pembina atau cadangan sekolah">
+                📂 Impor JSON
+                <input type="file" id="importJsonDockInput" onchange="importJsonFile(event)" accept=".json,application/json">
+            </div>
+            <button type="button" onclick="openResetWorkspaceModal()" class="btn btn-rose btn-sm" title="Kosongkan / bersihkan seluruh halaman untuk memulai penyusunan baru">
+                🧹 Bersihkan / Reset
+            </button>
+        </div>
+
+        <!-- SCHOOL & TPS IDENTITY BANNER (OTOMATIS TERSEMBUNYI SAAT MEMBUKA PANDUAN SOP & JUKNIS) -->
+        <div id="identityBannerCard" class="card no-print">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
                 <span style="font-size:calc(12.5px * var(--ui-scale)); font-weight:800; color:#065f46; text-transform:uppercase; letter-spacing:0.3px;">🏫 Profil Satuan Pendidikan & Tim Penjaminan Mutu Sekolah (TPS)</span>
                 <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
                     <span class="badge badge-emerald">Mode Penyusun: Kepala Sekolah & TPS</span>
-                    <button type="button" onclick="openAiUploadModal()" class="btn btn-amber btn-sm" title="Unggah file Excel Rapor Pendidikan sekolah Anda">✦ Unggah Rapor PBD</button>
-                    <button type="button" onclick="generateAllModulesFromCurrentData()" class="btn btn-teal btn-sm" title="Generate otomatis Refleksi, RKT, RKAS, Monev, 5-Why, RKJM & Akreditasi dari data indikator">⚡ Generate Otomatis Semua Modul</button>
-                    <button type="button" onclick="openResetWorkspaceModal()" class="btn btn-slate btn-sm" title="Kosongkan / bersihkan seluruh halaman untuk memulai penyusunan baru">🧹 Bersihkan / Reset Halaman</button>
+                    <button type="button" onclick="switchTab('tab-panduan')" class="btn btn-slate btn-sm" title="Buka Panduan SOP & Juknis (Halaman Bebas Identitas)">📖 Panduan SOP & Juknis</button>
                 </div>
             </div>
 
@@ -1375,6 +1292,126 @@
 
                 <div style="display: flex; justify-content: flex-end; margin-top: 20px;">
                     <button type="button" onclick="closeSnpDetailModal()" class="btn btn-teal">Tutup Penjabaran</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 0: PANDUAN SOP & PETUNJUK TEKNIS (HALAMAN BEBAS IDENTITAS) -->
+        <div id="tab-panduan" class="tab-content">
+            <div class="card" style="background: linear-gradient(135deg, #064e3b 0%, #0f766e 60%, #115e59 100%); color: #ffffff; border: none;">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
+                    <div style="max-width: 780px;">
+                        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+                            <span class="badge" style="background:#fde68a; color:#064e3b;">SOP & Juknis Kepala Sekolah, TPS & Bendahara BOSP</span>
+                            <span class="badge" style="background:rgba(255,255,255,0.18); color:#ffffff;">Terhubung dengan SIPBD-MUTU 8 SNP PRO (Pengawas)</span>
+                        </div>
+                        <h2 style="font-size: calc(19px * var(--ui-scale)); font-weight: 800; margin-bottom: 6px; letter-spacing: -0.2px;">
+                            Panduan Standar Operasional Prosedur (SOP) & Petunjuk Teknis Penyusunan EDS-PBD, RKT, dan RKAS BOSP
+                        </h2>
+                        <p style="font-size: calc(12.5px * var(--ui-scale)); color: #d1fae5; line-height: 1.55;">
+                            Halaman ini bebas dari panel identitas satuan pendidikan agar Kepala Sekolah, Tim Penjaminan Mutu Sekolah (TPS), Bendahara BOSP, dan Operator dapat membaca alur kerja baku penyusunan hingga sinkronisasi berkas ke Pengawas Pembina dengan leluasa.
+                        </p>
+                    </div>
+                    <div style="display:flex; flex-direction:column; gap:8px; min-width:220px;">
+                        <button type="button" onclick="exportSopJuknisWord()" class="btn btn-amber" style="justify-content:center;">
+                            📝 Unduh SOP & Juknis (.doc)
+                        </button>
+                        <button type="button" onclick="switchTab('tab-ringkasan')" class="btn btn-teal" style="justify-content:center; border:1px solid #6ee7b7;">
+                            📊 Masuk ke Dasbor Mutu →
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BAGIAN I: SOP ALUR KERJA BAKU SATDIK -->
+            <div id="sop-overview" class="card">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
+                    <div>
+                        <h3 class="section-heading">Bagian I. Standar Operasional Prosedur (SOP) — Alur Kerja Baku Satuan Pendidikan</h3>
+                        <p class="section-subtext">Urutan langkah wajib bagi Kepala Sekolah, TPS, dan Bendahara BOSP agar penyusunan PBD hingga RKAS berjalan sistematis dan siap divalidasi Pengawas.</p>
+                    </div>
+                    <span class="badge badge-emerald">6 Tahapan Terstandar</span>
+                </div>
+
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width:90px;">Tahap</th>
+                                <th style="width:220px;">Aktivitas Utama</th>
+                                <th>Pelaksana & Uraian Prosedur Teknis</th>
+                                <th style="width:210px;">Keluaran (Output)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="badge badge-blue">Tahap 1</span></td>
+                                <td><strong>Penyiapan Profil & Pagu BOSP</strong></td>
+                                <td><strong>Kepala Sekolah & Operator:</strong> Memilih jenjang (PAUD/SD/SMP/SMA/SMK), mengisi Nama Sekolah, NPSN, Kepala Sekolah, Ketua TPS, dan Pengawas Pembina, serta menetapkan Status Sekolah (Negeri/Swasta) dan Jumlah Siswa Penerima BOSP pada Menu 3 (ARKAS).</td>
+                                <td>Profil Satdik & Pagu BOSP Terhitung Otomatis</td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge badge-blue">Tahap 2</span></td>
+                                <td><strong>Ekstraksi Rapor Pendidikan & 8 SNP</strong></td>
+                                <td><strong>Tim TPS:</strong> Mengunggah file Excel resmi unduhan Rapor Pendidikan melalui tombol mengambang <em>"✦ Unggah Rapor PBD"</em>. Sistem otomatis memetakan seluruh indikator ke dalam 8 Standar Nasional Pendidikan (SNP) dan menandai indikator prioritas.</td>
+                                <td>Peta Capaian 8 SNP & Daftar Prioritas Pembenahan</td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge badge-blue">Tahap 3</span></td>
+                                <td><strong>Generate Otomatis & Refleksi TPS</strong></td>
+                                <td><strong>Kepala Sekolah & TPS:</strong> Menekan tombol mengambang <em>"⚡ Generate Otomatis Semua Modul"</em> untuk mengisi draf Refleksi, RKT 12 Bulan, RKAS 12 Bulan, Monev TPS, 5-Why, RKJM 4 Tahun, dan BAN-PDM, lalu melakukan penyesuaian kontekstual di masing-masing tabel.</td>
+                                <td>Draf Lengkap Siklus PBD & Manajerial</td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge badge-blue">Tahap 4</span></td>
+                                <td><strong>Audit Kepatuhan RKAS & 12 Komponen BOSP</strong></td>
+                                <td><strong>Bendahara BOSP & Kepala Sekolah:</strong> Memeriksa indikator 3 Aturan Emas BOSP (Permendikdasmen No. 8 Tahun 2026): Buku minimal 10%, Honor maksimal 20% (Negeri) / 40% (Swasta), dan Pemeliharaan Sarpras maksimal 20%, serta memastikan Sisa Pagu = Rp 0.</td>
+                                <td>RKAS 12 Bulan & Tahap I–II Seimbang (100% Pagu)</td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge badge-blue">Tahap 5</span></td>
+                                <td><strong>Monev Internal & Kesiapan Akreditasi</strong></td>
+                                <td><strong>Ketua TPS:</strong> Memantau keterlaksanaan RKT pada Menu 4 (Monev Internal TPS) dan melengkapi tautan/bukti fisik pada Menu 5 (Manajerial: 5-Why, RKJM 4 Tahun, & BAN-PDM).</td>
+                                <td>Catatan Progres TPS & Matriks Bukti Fisik</td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge badge-emerald">Tahap 6</span></td>
+                                <td><strong>Ekspor Cetak & Sinkronisasi Pengawas</strong></td>
+                                <td><strong>Kepala Sekolah & Operator:</strong> Mencetak Dokumen EDS-PBD pada Menu 6 dan menekan <em>"💾 Simpan JSON"</em> (atau via WhatsApp) untuk dikirim ke Pengawas Pembina agar divalidasi di aplikasi <strong>SIPBD-MUTU 8 SNP PRO</strong>.</td>
+                                <td>Dokumen PDF/Word & File Sinkronisasi (.json)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- BAGIAN II: JUKNIS & SINKRONISASI DUA ARAH -->
+            <div class="grid-2-1">
+                <div class="card">
+                    <h3 class="section-heading" style="margin-bottom:8px;">Bagian II. Petunjuk Teknis Pengisian & Audit RKAS BOSP</h3>
+                    <div style="display:flex; flex-direction:column; gap:10px; font-size:calc(12.5px * var(--ui-scale)); color:#334155;">
+                        <div style="background:#f8fafc; border-left:4px solid #0d9488; padding:10px 12px; border-radius:8px;">
+                            <strong>1. Pengeditan Langsung di Tabel (Inline Edit):</strong> Seluruh sel narasi, kegiatan, volume, harga satuan, dan nominal bulanan pada Menu 1 hingga Menu 5 dapat diklik dan diketik langsung, lalu otomatis tersimpan di peramban.
+                        </div>
+                        <div style="background:#f8fafc; border-left:4px solid #f59e0b; padding:10px 12px; border-radius:8px;">
+                            <strong>2. Distribusi Anggaran 12 Bulan & Tahap I–II:</strong> Tahap I mengakumulasi realisasi bulan <strong>Januari–Juni</strong> dan Tahap II mengakumulasi bulan <strong>Juli–Desember</strong>. Gunakan fitur <em>"⚖️ Seimbangkan 100% Pagu BOSP"</em> di Menu 3 jika terdapat selisih sisa pagu.
+                        </div>
+                        <div style="background:#f8fafc; border-left:4px solid #6366f1; padding:10px 12px; border-radius:8px;">
+                            <strong>3. Sinkronisasi Dua Arah dengan Pengawas Pembina:</strong> Berkas <code>.json</code> yang dihasilkan aplikasi ini kompatibel 100% dengan aplikasi Pengawas (<em>SIPBD-MUTU 8 SNP PRO</em>). Jika Pengawas mengirimkan kembali berkas <code>.json</code> hasil pembinaan, klik <strong>📂 Impor JSON</strong> pada tombol mengambang.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card" style="background:#f0fdf4; border-color:#bbf7d0;">
+                    <h3 class="section-heading" style="color:#065f46; margin-bottom:8px;">Daftar Periksa Cepat (Checklist TPS)</h3>
+                    <ul style="list-style:none; display:flex; flex-direction:column; gap:8px; font-size:calc(12px * var(--ui-scale)); color:#1e293b;">
+                        <li>✅ Identitas Sekolah, NPSN, Kepala Sekolah & TPS lengkap</li>
+                        <li>✅ Seluruh indikator Rapor Pendidikan sesuai jenjang terpetakan ke 8 SNP</li>
+                        <li>✅ Setiap indikator prioritas memiliki Akar Masalah & Program Benahi RKT</li>
+                        <li>✅ Pagu BOSP teralokasi 100% (Sisa Pagu = Rp 0) & lolos 3 batas kuota</li>
+                        <li>✅ Lembar 5-Why, RKJM 4 Tahun & Bukti Fisik BAN-PDM terisi</li>
+                        <li>✅ Berkas <code>.json</code> sudah diunduh & dikirim ke Pengawas Pembina</li>
+                    </ul>
                 </div>
             </div>
         </div>
@@ -5287,7 +5324,67 @@ Setiap objek JSON wajib memiliki key: "indikator", "why1", "why2", "why3", "root
             window.addEventListener('resize', applySidebarPreferences);
         }
 
-        // Enhance switchTab to update topbar active module badge & auto-close mobile drawer
+        // Ekspor SOP & Juknis Satdik ke Microsoft Word (.doc)
+        function exportSopJuknisWord() {
+            const sch = schoolState || {};
+            const schName = sch.schoolName || 'Satuan Pendidikan';
+            const npsn = sch.npsn || '-';
+            const jenjang = sch.jenjang || 'SMP';
+            const targetTP = sch.targetTP || '2026/2027';
+            const kepsek = sch.kepsekName || '( .................................................. )';
+            const kepsekNip = sch.kepsekNIP ? 'NIP. ' + sch.kepsekNIP : 'NIP. .............................................';
+            const tpsLeader = sch.tpsLeaderName || '( .................................................. )';
+            const pengawas = sch.supervisorName || '( .................................................. )';
+
+            const wordHtml = `
+                <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+                <head><meta charset='utf-8'><title>SOP dan Juknis SIPBD-MUTU SATDIK 8 SNP</title>
+                <style>
+                    body { font-family: 'Calibri', 'Arial', sans-serif; font-size: 11pt; color: #1e293b; line-height: 1.45; }
+                    table { width: 100%; border-collapse: collapse; margin: 10px 0; }
+                    th, td { border: 1px solid #94a3b8; padding: 6px 8px; vertical-align: top; font-size: 10pt; }
+                    th { background-color: #e2e8f0; font-weight: bold; }
+                    h2 { color: #064e3b; margin-bottom: 4px; }
+                    h3 { color: #0f766e; border-bottom: 1.5px solid #0d9488; padding-bottom: 3px; margin-top: 14px; }
+                </style></head>
+                <body>
+                    <h2>STANDAR OPERASIONAL PROSEDUR (SOP) & PETUNJUK TEKNIS</h2>
+                    <p><strong>Penyusunan EDS-PBD, RKT, RKAS BOSP, RKJM & Kesiapan Akreditasi (SIPBD-MUTU SATDIK 8 SNP v6.3)</strong><br>
+                    Satuan Pendidikan: <strong>${esc(schName)}</strong> (NPSN: ${esc(npsn)} | Jenjang: ${esc(jenjang)} | TP: ${esc(targetTP)})</p>
+                    <h3>I. Alur Kerja Baku (6 Tahapan Penyusunan di Satuan Pendidikan)</h3>
+                    <table>
+                        <thead><tr><th>Tahap</th><th>Aktivitas Utama</th><th>Pelaksana & Uraian Teknis</th><th>Keluaran</th></tr></thead>
+                        <tbody>
+                            <tr><td>Tahap 1</td><td>Penyiapan Profil & Pagu BOSP</td><td>Kepala Sekolah & Operator mengisi identitas sekolah, TPS, Pengawas Pembina, status sekolah, dan jumlah siswa BOSP.</td><td>Profil Satdik & Pagu BOSP</td></tr>
+                            <tr><td>Tahap 2</td><td>Ekstraksi Rapor Pendidikan & 8 SNP</td><td>Tim TPS mengunggah file Excel Rapor Pendidikan untuk pemetaan otomatis ke 8 SNP.</td><td>Peta Capaian 8 SNP</td></tr>
+                            <tr><td>Tahap 3</td><td>Generate Otomatis & Refleksi TPS</td><td>Menjalankan Generate Otomatis Semua Modul lalu menyelaraskan refleksi, RKT, RKAS, 5-Why, RKJM & BAN-PDM.</td><td>Draf Siklus PBD Lengkap</td></tr>
+                            <tr><td>Tahap 4</td><td>Audit Kepatuhan RKAS BOSP</td><td>Bendahara BOSP memastikan Buku &ge;10%, Honor &le;20% (Negeri)/40% (Swasta), Sarpras &le;20%, dan Sisa Pagu = Rp 0.</td><td>RKAS 12 Bulan Seimbang</td></tr>
+                            <tr><td>Tahap 5</td><td>Monev Internal TPS</td><td>Ketua TPS mencatat progres keterlaksanaan RKT dan kelengkapan bukti fisik akreditasi.</td><td>Laporan Monev Internal</td></tr>
+                            <tr><td>Tahap 6</td><td>Ekspor & Sinkronisasi Pengawas</td><td>Mengunduh berkas JSON dan mengirimkannya ke Pengawas Pembina untuk divalidasi di SIPBD-MUTU 8 SNP PRO.</td><td>Dokumen & Berkas (.json)</td></tr>
+                        </tbody>
+                    </table>
+                    <table style="border:none; margin-top:24px;">
+                        <tr>
+                            <td style="border:none; text-align:center;">Mengetahui,<br>Pengawas Sekolah Pembina<br><br><br><br><u><strong>${esc(pengawas)}</strong></u></td>
+                            <td style="border:none; text-align:center;">Ketua TPS / Koordinator PBD<br><br><br><br><br><u><strong>${esc(tpsLeader)}</strong></u></td>
+                            <td style="border:none; text-align:center;">Kepala Sekolah,<br><br><br><br><br><u><strong>${esc(kepsek)}</strong></u><br>${esc(kepsekNip)}</td>
+                        </tr>
+                    </table>
+                </body></html>
+            `;
+            const blob = new Blob(['\ufeff', wordHtml], { type: 'application/msword' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `SOP_Juknis_SIPBD_SATDIK_${schName.replace(/[^a-z0-9]/gi, '_')}.doc`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showSyncToast("Dokumen SOP & Juknis (.doc) berhasil diunduh.");
+        }
+
+        // Enhance switchTab to update topbar active module badge, toggle identity banner visibility & auto-close mobile drawer
         const _originalSwitchTabFn = switchTab;
         switchTab = function(tabId) {
             _originalSwitchTabFn(tabId);
@@ -5295,6 +5392,10 @@ Setiap objek JSON wajib memiliki key: "indikator", "why1", "why2", "why3", "root
             const pill = document.getElementById('activeModuleTitle');
             if (btn && pill) {
                 pill.textContent = btn.textContent.trim();
+            }
+            const idCard = document.getElementById('identityBannerCard');
+            if (idCard) {
+                idCard.style.display = (tabId === 'tab-panduan') ? 'none' : 'block';
             }
             document.body.classList.remove('sidebar-mobile-open');
         };
